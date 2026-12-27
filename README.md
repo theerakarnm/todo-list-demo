@@ -111,7 +111,8 @@ The same cron hard-deletes rows soft-deleted more than 7 days ago, with their R2
 | `bun run icons:generate` | Render `public/favicon.svg` into the PNG app icons |
 
 ## CI and deploy
-- `.github/workflows/ci.yml` runs on every pull request into `develop` and every push to `develop`: install, type-check, lint, test, build.
+- `.github/workflows/ci.yml` runs on every pull request into `main` and every push to `main`: install, type-check, lint, test, build.
+  Pull requests into `develop` run the same steps locally and merge when they pass.
 - `.github/workflows/deploy.yml` runs on every push to `main`: the same checks, then `wrangler d1 migrations apply jotlist --remote` and `wrangler deploy`.
   It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 

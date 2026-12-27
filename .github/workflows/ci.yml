@@ -1,12 +1,13 @@
-# Checks every pull request into develop (and every push to develop).
+# Checks pull requests into main and pushes to main. Other pull requests run
+# the same steps on a developer machine.
 # No secrets and no deploy here; see deploy.yml for production.
 name: CI
 
 on:
   pull_request:
-    branches: [develop]
+    branches: [main]
   push:
-    branches: [develop]
+    branches: [main]
 
 permissions:
   contents: read
